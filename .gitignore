@@ -1,0 +1,6 @@
+# Monkey C
+bin/
+*.der
+*.pem
+developer_key
+build
