@@ -15,7 +15,7 @@
 ## Build and Deploy
 
 1. In the command palette run `Build for Device` and select your device (e.g. `Approach® S50 approachs50`).
-2. Locate the **.prg** file under `build/`.
+2. Locate the **.prg** file under `bin/`.
 3. Connect your Garmin device via USB and coppy the **.prg** file to the `device > GARMIN/Apps` folder.
 4. Disconnect the watch and select the watch face.
 
