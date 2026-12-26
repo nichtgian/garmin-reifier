@@ -25,7 +25,7 @@ jobs:
       - name: Restore developer key
         shell: bash
         env:
-          DEVELOPER_KEY_BASE64: ${{ secrets.GARMIN_DEVELOPER_KEY  }}
+          DEVELOPER_KEY_BASE64: ${{ secrets.GARMIN_DEVELOPER_KEY }}
         run: |
           if [ -z "$DEVELOPER_KEY_BASE64" ]; then
             echo "Missing developer key secret"
@@ -34,9 +34,16 @@ jobs:
 
           printf '%s' "$DEVELOPER_KEY_BASE64" \
             | base64 --decode \
-            > "$RUNNER_TEMP/developer_key"
+            > developer_key
 
-          chmod 600 "$RUNNER_TEMP/developer_key"
+          chmod 600 developer_key
+
+          if [ ! -s developer_key ]; then
+            echo "Developer key file is empty"
+            exit 1
+          fi
+
+          echo "Developer key successfully reconstructed"
 
       - name: Prepare output directory
         run: mkdir -p out
@@ -46,7 +53,7 @@ jobs:
         uses: blackshadev/garmin-connectiq-build-action@9.3.1
         with:
           projectJungle: ./monkey.jungle
-          developerKey: ${{ runner.temp }}/developer_key
+          developerKey: ./developer_key
           outputPath: out/reifier-${{ github.ref_name }}-${{ env.GARMIN_DEVICE }}.prg
           device: ${{ env.GARMIN_DEVICE }}
           typeCheck: '1'
